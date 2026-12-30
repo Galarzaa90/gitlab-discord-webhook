@@ -10,15 +10,23 @@ A middleman between GitLab and Discord webhooks to show better formatted message
 
 In order to use this, you must have a public IP address, with port 7400 open.
 
-- Install modules in `requirements.txt` (Python 3.10 or higher)
+- From the repository root, install the package and its dependencies with Python 3.10 or higher.
 
 ```shell
-python -m pip install -r requirements.txt
+python -m pip install .
 ```
 
 - Create a `config.ini` file, you can copy and rename `config-example.ini`.
 - Create a discord webhook on the desired channel, and paste the URL in the `webhook` entry.
-- Execute `main.py`
+- Start the server from the directory containing `config.ini`. The package
+  reads this file from the current working directory.
+
+```shell
+python -m gitlab_discord_webhook
+```
+
+The installed `gitlab-discord-webhook` command starts the same server on port 7400.
+
 - Go to the desired GitLab project and go to `Settings > Integrations`
 - Paste the public address of your instance
 - Select the desired Triggers.
